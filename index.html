@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <title>MANGA OCEAN - English Vocabulary Trainer</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #051c2c;
+      --surface: #0c2d44;
+      --surface-2: #133b57;
+      --accent: #38bdf8;
+      --teal: #2dd4bf;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --muted: #bae6fd;
+      --border: rgba(186, 230, 253, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #041521 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px 14px 40px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .brand-title { font-weight: 800; font-size: 1rem; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 0.72rem; color: var(--teal); font-weight: 700; }
+    .stats-pill {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--amber);
+      white-space: nowrap;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 8px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent); color: #041521; border-color: var(--accent);
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .controls-row {
+      display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    select, input {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 0.92rem;
+    }
+    .badge-row {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    }
+    .level-badge {
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+    }
+    .status-badge {
+      font-size: 0.75rem; font-weight: 700; color: var(--teal);
+    }
+    .vocab-box {
+      background: linear-gradient(145deg, #0f3854 0%, #092538 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px; padding: 20px 16px; text-align: center; margin: 10px 0 14px;
+    }
+    .word-en {
+      font-size: 2rem; font-weight: 900; letter-spacing: 0.3px; margin: 4px 0; color: #ffffff;
+    }
+    .word-ipa {
+      font-size: 0.95rem; color: var(--teal); font-weight: 600; margin-bottom: 12px;
+    }
+    .meaning-box {
+      background: rgba(4, 21, 33, 0.55); border-radius: 12px; padding: 12px;
+      margin-top: 10px; text-align: left; border-left: 4px solid var(--amber);
+    }
+    .meaning-id { font-size: 1.05rem; font-weight: 700; color: var(--amber); margin-bottom: 6px; }
+    .example-en { font-size: 0.9rem; color: #e0f2fe; font-style: italic; line-height: 1.45; }
+    .btn-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 12px;
+      font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #041521; }
+    .btn-teal { background: var(--teal); color: #041521; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-amber { background: var(--amber); color: #041521; }
+    .quiz-option {
+      display: block; width: 100%; text-align: left; margin-top: 8px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+    }
+    .quiz-option.correct { background: rgba(45, 212, 191, 0.25); border-color: var(--teal); color: #fff; }
+    .quiz-option.wrong { background: rgba(251, 113, 133, 0.25); border-color: var(--rose); color: #fff; }
+    .word-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .word-item:last-child { border-bottom: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./icon-192.png" alt="Manga Ocean" />
+        <div>
+          <div class="brand-title">MANGA OCEAN</div>
+          <div class="brand-sub">ENGLISH VOCABULARY TRAINER</div>
+        </div>
+      </div>
+      <div class="stats-pill" id="masteredPill">0 / 0 Dikuasai</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabFlash" onclick="switchView('flash')">Kartu Kata</button>
+      <button class="tab-btn" id="tabQuiz" onclick="switchView('quiz')">Kuis Tebak</button>
+      <button class="tab-btn" id="tabBank" onclick="switchView('bank')">Bank Kata</button>
+    </div>
+
+    <!-- VIEW 1: FLASHCARD VOCABULARY -->
+    <section id="viewFlash">
+      <div class="card">
+        <div class="controls-row">
+          <select id="levelFilter" onchange="applyFilter()" aria-label="Pilih Level CEFR">
+            <option value="ALL">Semua Level (A1 – B2)</option>
+            <option value="A1">Level A1 (Dasar)</option>
+            <option value="A2">Level A2 (Menengah Awal)</option>
+            <option value="B1">Level B1 (Menengah)</option>
+            <option value="B2">Level B2 (Menengah Atas / IELTS)</option>
+          </select>
+        </div>
+
+        <div class="badge-row">
+          <span class="level-badge" id="cardLevel">B2 • Adjective</span>
+          <span class="status-badge" id="cardIndex">1 / 12</span>
+        </div>
+
+        <div class="vocab-box">
+          <div class="word-en" id="wordEn">Articulate</div>
+          <div class="word-ipa" id="wordIpa">/ɑːˈtɪk.jə.lət/</div>
+          <button class="btn btn-primary" type="button" onclick="speakWord()">Dengar Pelafalan</button>
+
+          <div class="meaning-box" id="meaningBox">
+            <div class="meaning-id" id="wordId">Mampu mengungkapkan gagasan dengan jelas dan fasih</div>
+            <div class="example-en" id="wordEx">"She gave an articulate explanation during the discussion."</div>
+          </div>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-secondary" type="button" id="toggleMeanBtn" onclick="toggleMeaning()">Sembunyikan Arti</button>
+          <button class="btn btn-teal" type="button" id="masterBtn" onclick="toggleMastered()">Tandai Dikuasai</button>
+          <button class="btn btn-secondary" type="button" onclick="prevWord()">Sebelumnya</button>
+          <button class="btn btn-amber" type="button" onclick="nextWord()">Kata Berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUICK VOCABULARY QUIZ -->
+    <section id="viewQuiz" class="hidden">
+      <div class="card">
+        <div class="badge-row">
+          <span class="level-badge">Latihan Tebak Arti</span>
+          <span class="status-badge" id="quizScore">Skor: 0</span>
+        </div>
+        <div class="vocab-box">
+          <div style="font-size:0.8rem; color:var(--muted);">Apa arti kata berikut?</div>
+          <div class="word-en" id="quizWord">Resilient</div>
+          <button class="btn btn-primary" type="button" onclick="speakQuizWord()">Dengar Suara</button>
+        </div>
+        <div id="quizOptions"></div>
+        <button class="btn btn-amber" style="width:100%; margin-top:12px;" type="button" onclick="loadQuiz()">Soal Berikutnya</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ADD & BROWSE VOCABULARY -->
+    <section id="viewBank" class="hidden">
+      <div class="card">
+        <div style="font-weight:800; margin-bottom:8px;">Tambah Kosakata Pribadi</div>
+        <div style="display:grid; gap:8px;">
+          <input id="inEn" type="text" placeholder="Kata Inggris (contoh: sustainable)" />
+          <select id="inLvl" aria-label="Level Kata">
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1" selected>B1</option>
+            <option value="B2">B2</option>
+          </select>
+          <input id="inId" type="text" placeholder="Arti Bahasa Indonesia (contoh: berkelanjutan)" />
+          <input id="inEx" type="text" placeholder="Contoh kalimat (opsional)" />
+          <button class="btn btn-teal" type="button" onclick="addCustomWord()">Simpan ke Bank Kata</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; margin-bottom:8px;">Daftar Kosakata (<span id="totalWordsCount">0</span>)</div>
+        <div id="wordListContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DEFAULT_WORDS = [
+      { id: 1, level: "A1", pos: "Verb", en: "Achieve", ipa: "/əˈtʃiːv/", meaning: "Mencapai atau meraih tujuan", ex: "You can achieve your target with daily practice." },
+      { id: 2, level: "A1", pos: "Adjective", en: "Confident", ipa: "/ˈkɒn.fɪ.dənt/", meaning: "Percaya diri", ex: "She feels more confident speaking English now." },
+      { id: 3, level: "A2", pos: "Verb", en: "Expand", ipa: "/ɪkˈspænd/", meaning: "Memperluas atau mengembangkan", ex: "Reading every morning helps expand your vocabulary." },
+      { id: 4, level: "A2", pos: "Noun", en: "Habit", ipa: "/ˈhæb.ɪt/", meaning: "Kebiasaan rutin", ex: "Studying for fifteen minutes is a great daily habit." },
+      { id: 5, level: "B1", pos: "Adjective", en: "Consistent", ipa: "/kənˈsɪs.tənt/", meaning: "Konsisten dan berkelanjutan", ex: "Consistent effort always brings measurable progress." },
+      { id: 6, level: "B1", pos: "Verb", en: "Demonstrate", ipa: "/ˈdem.ən.streɪt/", meaning: "Menunjukkan atau membuktikan", ex: "The teacher used visual cards to demonstrate the concept." },
+      { id: 7, level: "B1", pos: "Noun", en: "Perspective", ipa: "/pəˈspek.tɪv/", meaning: "Sudut pandang", ex: "Learning a new language gives you a wider perspective." },
+      { id: 8, level: "B2", pos: "Adjective", en: "Articulate", ipa: "/ɑːˈtɪk.jə.lət/", meaning: "Mampu mengungkapkan gagasan dengan jelas dan fasih", ex: "She gave an articulate explanation during the discussion." },
+      { id: 9, level: "B2", pos: "Adjective", en: "Resilient", ipa: "/rɪˈzɪl.jənt/", meaning: "Tangguh dan cepat bangkit dari kesulitan", ex: "Resilient learners stay calm even when facing tough exams." },
+      { id: 10, level: "B2", pos: "Verb", en: "Comprehend", ipa: "/ˌkɒm.prɪˈhend/", meaning: "Memahami secara menyeluruh", ex: "Listening repeatedly makes it easier to comprehend native speakers." },
+      { id: 11, level: "B2", pos: "Adjective", en: "Inevitable", ipa: "/ɪˈnev.ɪ.tə.bəl/", meaning: "Tidak terelakkan / pasti terjadi", ex: "Mistakes are an inevitable part of mastering a language." },
+      { id: 12, level: "B2", pos: "Noun", en: "Proficiency", ipa: "/prəˈfɪʃ.ən.si/", meaning: "Kemahiran atau tingkat penguasaan", ex: "Her English proficiency improved rapidly over six months." }
+    ];
+
+    const STORAGE_WORDS = "manga_ocean_vocab_v1";
+    const STORAGE_MASTERED = "manga_ocean_mastered_v1";
+
+    let allWords = JSON.parse(localStorage.getItem(STORAGE_WORDS) || "null") || DEFAULT_WORDS;
+    let masteredIds = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTERED) || "[]"));
+    let filteredWords = [...allWords];
+    let currentIdx = 0;
+    let showMeaning = true;
+    let quizCurrent = null;
+    let quizScore = 0;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_WORDS, JSON.stringify(allWords));
+      localStorage.setItem(STORAGE_MASTERED, JSON.stringify([...masteredIds]));
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById("masteredPill").textContent = `${masteredIds.size} / ${allWords.length} Dikuasai`;
+      document.getElementById("totalWordsCount").textContent = allWords.length;
+    }
+
+    function applyFilter() {
+      const lvl = document.getElementById("levelFilter").value;
+      filteredWords = lvl === "ALL" ? [...allWords] : allWords.filter(w => w.level === lvl);
+      if (filteredWords.length === 0) filteredWords = [...allWords];
+      currentIdx = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      const w = filteredWords[currentIdx];
+      if (!w) return;
+      document.getElementById("cardLevel").textContent = `${w.level} • ${w.pos || "Vocab"}`;
+      document.getElementById("cardIndex").textContent = `${currentIdx + 1} / ${filteredWords.length}`;
+      document.getElementById("wordEn").textContent = w.en;
+      document.getElementById("wordIpa").textContent = w.ipa || "";
+      document.getElementById("wordId").textContent = w.meaning;
+      document.getElementById("wordEx").textContent = `"${w.ex}"`;
+
+      const meanBox = document.getElementById("meaningBox");
+      meanBox.style.display = showMeaning ? "block" : "none";
+      document.getElementById("toggleMeanBtn").textContent = showMeaning ? "Sembunyikan Arti" : "Tampilkan Arti";
+
+      const isMastered = masteredIds.has(w.id);
+      const mBtn = document.getElementById("masterBtn");
+      mBtn.textContent = isMastered ? "Sudah Dikuasai ✓" : "Tandai Dikuasai";
+      mBtn.className = isMastered ? "btn btn-primary" : "btn btn-teal";
+      updateStats();
+    }
+
+    function toggleMeaning() {
+      showMeaning = !showMeaning;
+      renderCard();
+    }
+
+    function toggleMastered() {
+      const w = filteredWords[currentIdx];
+      if (!w) return;
+      if (masteredIds.has(w.id)) masteredIds.delete(w.id);
+      else masteredIds.add(w.id);
+      saveState();
+      renderCard();
+    }
+
+    function nextWord() {
+      currentIdx = (currentIdx + 1) % filteredWords.length;
+      renderCard();
+    }
+
+    function prevWord() {
+      currentIdx = (currentIdx - 1 + filteredWords.length) % filteredWords.length;
+      renderCard();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakWord() {
+      const w = filteredWords[currentIdx];
+      if (w) speakText(w.en);
+    }
+
+    function speakQuizWord() {
+      if (quizCurrent) speakText(quizCurrent.en);
+    }
+
+    function switchView(view) {
+      ["flash", "quiz", "bank"].forEach(v => {
+        document.getElementById("view" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("hidden", v !== view);
+        document.getElementById("tab" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("active", v === view);
+      });
+      if (view === "quiz") loadQuiz();
+      if (view === "bank") renderWordBank();
+    }
+
+    function loadQuiz() {
+      const pool = [...allWords];
+      quizCurrent = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById("quizWord").textContent = quizCurrent.en;
+
+      const distractors = pool.filter(x => x.id !== quizCurrent.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const choices = [quizCurrent, ...distractors].sort(() => Math.random() - 0.5);
+
+      const container = document.getElementById("quizOptions");
+      container.innerHTML = "";
+      choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = choice.meaning;
+        btn.onclick = () => {
+          Array.from(container.children).forEach(b => b.disabled = true);
+          if (choice.id === quizCurrent.id) {
+            btn.classList.add("correct");
+            quizScore += 10;
+            document.getElementById("quizScore").textContent = `Skor: ${quizScore}`;
+          } else {
+            btn.classList.add("wrong");
+            Array.from(container.children).forEach(b => {
+              if (b.textContent === quizCurrent.meaning) b.classList.add("correct");
+            });
+          }
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function addCustomWord() {
+      const en = document.getElementById("inEn").value.trim();
+      const level = document.getElementById("inLvl").value;
+      const meaning = document.getElementById("inId").value.trim();
+      const ex = document.getElementById("inEx").value.trim() || `I learned the word "${en}" today.`;
+      if (!en || !meaning) return;
+
+      const newEntry = {
+        id: Date.now(),
+        level,
+        pos: "Custom",
+        en,
+        ipa: "",
+        meaning,
+        ex
+      };
+      allWords.unshift(newEntry);
+      saveState();
+      applyFilter();
+      renderWordBank();
+      document.getElementById("inEn").value = "";
+      document.getElementById("inId").value = "";
+      document.getElementById("inEx").value = "";
+    }
+
+    function renderWordBank() {
+      const box = document.getElementById("wordListContainer");
+      box.innerHTML = "";
+      allWords.forEach(w => {
+        const row = document.createElement("div");
+        row.className = "word-item";
+        row.innerHTML = `
+          <div>
+            <strong>${w.en}</strong> <span style="color:#38bdf8;font-size:0.78rem;">[${w.level}]</span>
+            <div style="font-size:0.85rem;color:#bae6fd;">${w.meaning}</div>
+          </div>
+          <button class="btn btn-secondary" style="padding:7px 10px;font-size:0.78rem;" type="button">Suara</button>
+        `;
+        row.querySelector("button").onclick = () => speakText(w.en);
+        box.appendChild(row);
+      });
+    }
+
+    renderCard();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
