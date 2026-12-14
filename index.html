@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
-    // Konfigurasi tema Tailwind kustom dengan identitas visual Manga Ocean
     tailwind.config = {
       theme: {
         extend: {
@@ -50,7 +49,6 @@
   </script>
 
   <style>
-    /* Gaya khas Manga Ocean: halftone dots, garis samudra, shadow komik, dan animasi 3D flip */
     body {
       background-color: #f0f9ff;
       background-image:
@@ -111,15 +109,14 @@
       pointer-events: none;
     }
 
-    /* Animasi 3D Flip untuk Flashcard */
+    /* Animasi 3D Flip untuk Flashcard (Tinggi responsif tanpa memotong teks panjang) */
     .perspective-1000 {
       perspective: 1200px;
     }
 
     .flip-card-inner {
-      position: relative;
+      display: grid;
       width: 100%;
-      min-height: 310px;
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -130,10 +127,13 @@
 
     .flip-card-front,
     .flip-card-back {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      width: 100%;
+      min-height: 290px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .flip-card-back {
@@ -149,7 +149,6 @@
       animation: floatSlow 3.6s ease-in-out infinite;
     }
 
-    /* Scrollbar kustom */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -169,7 +168,7 @@
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Wadah notifikasi toast (pengganti alert) -->
+  <!-- Wadah notifikasi toast -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
   <!-- Bar Navigasi Utama -->
@@ -244,13 +243,12 @@
   </header>
 
   <!-- Kontainer Utama Aplikasi -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-4">
 
     <!-- ==================== 1. DASHBOARD ==================== -->
-    <section id="tab-dashboard" class="space-y-6">
-      <!-- Banner Samudra Manga + Learning Companion -->
-      <div class="manga-panel-ocean manga-card rounded-3xl p-5 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-8 space-y-4 z-10">
+    <section id="tab-dashboard" class="space-y-4">
+      <div class="manga-panel-ocean manga-card rounded-3xl p-5 sm:p-7 text-white grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-8 space-y-3.5 z-10">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur border border-white/30 text-xs font-bold text-aqua-300">
             <i class="fa-solid fa-water"></i> MANGA OCEAN • PASSIVE & ACTIVE VOCABULARY STUDIO
           </div>
@@ -261,7 +259,6 @@
             "Halo Navigator! Aku <strong>Sora</strong>, pemandu samudramu. Yuk taklukkan kosakata baru hari ini dan ubah Passive Vocabulary menjadi Active Vocabulary!"
           </p>
 
-          <!-- Tombol Aksi Utama -->
           <div class="flex flex-wrap gap-2.5 pt-1">
             <button type="button" onclick="continueLearning()" class="manga-btn bg-aqua-400 hover:bg-aqua-300 text-ocean-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
               <i class="fa-solid fa-play"></i> Continue Learning
@@ -278,7 +275,6 @@
           </div>
         </div>
 
-        <!-- Karakter Manga ("Sora - Ocean Navigator") -->
         <div class="lg:col-span-4 flex justify-center z-10">
           <div class="animate-float bg-white/10 backdrop-blur-md border-2 border-white/30 rounded-3xl p-4 w-56 sm:w-64 text-center">
             <svg viewBox="0 0 200 190" class="w-full h-40 mx-auto" xmlns="http://www.w3.org/2000/svg">
@@ -349,7 +345,7 @@
       </div>
 
       <!-- Pilihan Level CEFR & Kategori -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-6 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="font-display text-xl font-bold text-ocean-950">Level Pembelajaran (CEFR)</h2>
@@ -368,7 +364,7 @@
       </div>
 
       <!-- Statistik Mingguan & Riwayat Pembelajaran -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-7 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -394,8 +390,8 @@
     </section>
 
     <!-- ==================== 2. 8 METODE LATIHAN ==================== -->
-    <section id="tab-practice" class="hidden space-y-6">
-      <div id="practice-selector-card" class="manga-card bg-white rounded-2xl p-5 space-y-4">
+    <section id="tab-practice" class="hidden space-y-4">
+      <div id="practice-selector-card" class="manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-2xl font-bold text-ocean-950">8 Metode Latihan Interaktif</h2>
@@ -449,72 +445,66 @@
         </div>
       </div>
 
-      <!-- Papan Latihan Aktif (tampil setelah memilih salah satu dari 8 metode) -->
-      <div id="practice-stage" class="hidden manga-card bg-white rounded-3xl p-5 sm:p-8 min-h-[380px]"></div>
+      <!-- Papan Latihan Aktif -->
+      <div id="practice-stage" class="hidden manga-card bg-white rounded-3xl p-5 sm:p-6 min-h-[380px]"></div>
     </section>
 
     <!-- ==================== 3. SPACED REPETITION SYSTEM (SRS) ==================== -->
-    <section id="tab-srs" class="hidden space-y-6">
-      <div class="manga-card bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-coral-500 text-white">Spaced Repetition System</span>
-          <h2 class="font-display text-2xl font-bold text-ocean-950 mt-1">Jadwal Review Otomatis (Hari 1 → 2 → 4 → 7 → 14 → 30)</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Kata yang salah atau sering keliru akan diprioritaskan lebih sering. Tersedia <strong id="srs-tab-due-count" class="text-coral-600">0</strong> kata jatuh tempo hari ini.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="startSrsSession('due')" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl">
-            <i class="fa-solid fa-play mr-1"></i> Mulai Review Hari Ini
-          </button>
-          <button type="button" onclick="startSrsSession('struggling')" class="manga-btn bg-amber-300 hover:bg-amber-400 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
-            <i class="fa-solid fa-fire mr-1"></i> Latih Kata Sering Salah
-          </button>
-          <button type="button" onclick="startSrsSession('custom')" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
-            <i class="fa-solid fa-sliders mr-1"></i> Ulang Manual Kata
-          </button>
-        </div>
-      </div>
-
-      <div id="srs-stage" class="manga-card bg-white rounded-3xl p-6 sm:p-8">
-        <div class="text-center py-8 space-y-3">
-          <div class="w-16 h-16 rounded-2xl bg-ocean-100 text-ocean-700 flex items-center justify-center mx-auto text-2xl border-2 border-ocean-950">
-            <i class="fa-solid fa-calendar-check"></i>
+    <section id="tab-srs" class="hidden space-y-4">
+      <!-- Tampilan Utama SRS (Ringkasan & Tabel Antrean) -->
+      <div id="srs-overview-panel" class="space-y-4">
+        <div class="manga-card bg-white rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-coral-500 text-white">Spaced Repetition System</span>
+            <h2 class="font-display text-2xl font-bold text-ocean-950 mt-1">Jadwal Review Otomatis (Hari 1 → 2 → 4 → 7 → 14 → 30)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Kata yang salah atau sering keliru akan diprioritaskan lebih sering. Tersedia <strong id="srs-tab-due-count" class="text-coral-600">0</strong> kata jatuh tempo hari ini.
+            </p>
           </div>
-          <h3 class="font-display text-xl font-bold text-ocean-950">Siap Mengulas Memori Jangka Panjang?</h3>
-          <p class="text-sm text-slate-600 max-w-md mx-auto">
-            Klik <strong>Mulai Review Hari Ini</strong> untuk menguji kata yang jatuh tempo berdasarkan tanggal perangkatmu, atau pilih kata tertentu dari daftar di bawah.
-          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="startSrsSession('due')" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-play mr-1"></i> Mulai Review Hari Ini
+            </button>
+            <button type="button" onclick="startSrsSession('struggling')" class="manga-btn bg-amber-300 hover:bg-amber-400 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-fire mr-1"></i> Latih Kata Sering Salah
+            </button>
+            <button type="button" onclick="startSrsSession('custom')" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-sliders mr-1"></i> Ulang Manual Kata
+            </button>
+          </div>
+        </div>
+
+        <div class="manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-ocean-950">Antrean & Jadwal Individual Kosakata</h3>
+            <input id="srs-search" oninput="renderSrsQueueTable()" type="text" placeholder="Cari kata untuk diulang manual..." class="px-3 py-1.5 rounded-xl border-2 border-ocean-950 text-xs w-64" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b-2 border-ocean-950 text-ocean-950 bg-ocean-50">
+                  <th class="p-2.5">Word</th>
+                  <th class="p-2.5">Meaning</th>
+                  <th class="p-2.5">Level</th>
+                  <th class="p-2.5">SRS Stage</th>
+                  <th class="p-2.5">Next Review</th>
+                  <th class="p-2.5">Salah / Benar</th>
+                  <th class="p-2.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="srs-queue-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div class="manga-card bg-white rounded-2xl p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-display text-lg font-bold text-ocean-950">Antrean & Jadwal Individual Kosakata</h3>
-          <input id="srs-search" oninput="renderSrsQueueTable()" type="text" placeholder="Cari kata untuk diulang manual..." class="px-3 py-1.5 rounded-xl border-2 border-ocean-950 text-xs w-64" />
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b-2 border-ocean-950 text-ocean-950 bg-ocean-50">
-                <th class="p-2.5">Word</th>
-                <th class="p-2.5">Meaning</th>
-                <th class="p-2.5">Level</th>
-                <th class="p-2.5">SRS Stage</th>
-                <th class="p-2.5">Next Review</th>
-                <th class="p-2.5">Salah / Benar</th>
-                <th class="p-2.5 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="srs-queue-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
+      <!-- Halaman Khusus Papan Latihan SRS (Tampil penuh menggantikan daftar saat sesi aktif) -->
+      <div id="srs-practice-panel" class="hidden manga-card bg-white rounded-3xl p-5 sm:p-6"></div>
     </section>
 
     <!-- ==================== 4. VOCABULARY DATABASE ==================== -->
-    <section id="tab-database" class="hidden space-y-6">
-      <div class="manga-card bg-white rounded-2xl p-6 space-y-4">
+    <section id="tab-database" class="hidden space-y-4">
+      <div class="manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h2 class="font-display text-2xl font-bold text-ocean-950">Vocabulary Database & Unlimited Personal Words</h2>
@@ -565,10 +555,9 @@
     </section>
 
     <!-- ==================== 5. DAILY JOURNAL ==================== -->
-    <section id="tab-journal" class="hidden space-y-6">
-      <!-- Editor Jurnal Harian -->
-      <div id="journal-editor-view" class="max-w-3xl mx-auto">
-        <div class="manga-card bg-white rounded-2xl p-6 space-y-4">
+    <section id="tab-journal" class="hidden space-y-4">
+      <div id="journal-editor-view" class="w-full">
+        <div class="manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="font-display text-2xl font-bold text-ocean-950">Daily English Journal</h2>
@@ -597,11 +586,8 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onclick="switchJournalSubView('history')" class="manga-btn bg-white hover:bg-ocean-50 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
-              <i class="fa-solid fa-book-bookmark mr-1.5"></i> Lihat Riwayat Jurnal Tersimpan
-            </button>
-            <button type="button" onclick="saveDailyJournal()" class="manga-btn bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl">
+          <div class="flex justify-end">
+            <button type="button" onclick="saveDailyJournal()" class="w-full sm:w-auto manga-btn bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl">
               <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Jurnal & Perbarui Active Vocab
             </button>
           </div>
@@ -609,8 +595,8 @@
       </div>
 
       <!-- Halaman Khusus Riwayat Jurnal Tersimpan -->
-      <div id="journal-history-view" class="hidden space-y-6">
-        <div class="manga-card bg-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-3">
+      <div id="journal-history-view" class="hidden space-y-4">
+        <div class="manga-card bg-white rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-ocean-100 text-ocean-800">Halaman Riwayat Jurnal</span>
             <h2 class="font-display text-2xl font-bold text-ocean-950 mt-1">Riwayat Jurnal Tersimpan</h2>
@@ -621,16 +607,16 @@
           </button>
         </div>
 
-        <div class="manga-card bg-white rounded-2xl p-6">
+        <div class="manga-card bg-white rounded-2xl p-5 sm:p-6">
           <div id="journal-history-list" class="space-y-3"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 6. ANALITIK KEMAMPUAN ==================== -->
-    <section id="tab-analytics" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 manga-card bg-white rounded-2xl p-6 space-y-4">
+    <section id="tab-analytics" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
           <h2 class="font-display text-xl font-bold text-ocean-950">Tingkat Penguasaan Kosakata</h2>
           <div id="an-mastery-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
@@ -654,7 +640,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 manga-card bg-white rounded-2xl p-6 space-y-4">
+        <div class="lg:col-span-5 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
           <h2 class="font-display text-xl font-bold text-ocean-950">Passive vs Active Vocabulary</h2>
           <p class="text-xs text-slate-600">
             <strong>Passive</strong>: memahami arti saat membaca/mendengar/kuis. <strong>Active</strong>: mampu mengingat & memakai kata saat membuat kalimat atau menulis jurnal Inggris.
@@ -688,13 +674,13 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="manga-card bg-white rounded-2xl p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="manga-card bg-white rounded-2xl p-5 sm:p-6">
           <h3 class="font-display text-lg font-bold text-ocean-950 mb-4">Penguasaan per Level CEFR</h3>
           <div id="an-level-breakdown" class="space-y-3"></div>
         </div>
 
-        <div class="manga-card bg-white rounded-2xl p-6">
+        <div class="manga-card bg-white rounded-2xl p-5 sm:p-6">
           <h3 class="font-display text-lg font-bold text-ocean-950 mb-4">Distribusi & Penguasaan Kategori</h3>
           <div id="an-category-breakdown" class="space-y-2.5 max-h-96 overflow-y-auto pr-2"></div>
         </div>
@@ -704,7 +690,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-ocean-950 text-ocean-100 py-5 px-4 mt-10 border-t-4 border-ocean-600">
+  <footer class="bg-ocean-950 text-ocean-100 py-5 px-4 mt-6 border-t-4 border-ocean-600">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
       <div class="font-display font-bold text-sm text-white">
         MANGA OCEAN – ENGLISH VOCABULARY TRAINER
@@ -715,13 +701,13 @@
     </div>
   </footer>
 
-  <!-- ==================== MODAL: TAMBAH KOSAKATA TANPA BATAS ==================== -->
+  <!-- ==================== MODAL: TAMBAH / EDIT KOSAKATA ==================== -->
   <div id="vocab-modal" class="fixed inset-0 z-50 hidden bg-ocean-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="manga-card bg-white rounded-3xl max-w-2xl w-full p-6 relative my-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <div>
-          <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-300 text-ocean-950">Unlimited Personal Vocabulary</span>
-          <h3 class="font-display text-xl font-bold text-ocean-950 mt-1">Tambah Kosakata Sendiri</h3>
+          <span id="vocab-modal-badge" class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-300 text-ocean-950">Unlimited Personal Vocabulary</span>
+          <h3 id="vocab-modal-title" class="font-display text-xl font-bold text-ocean-950 mt-1">Tambah Kosakata Sendiri</h3>
         </div>
         <button type="button" onclick="closeAddVocabModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold">
           <i class="fa-solid fa-xmark"></i>
@@ -813,13 +799,13 @@
         </div>
 
         <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-          <label class="flex items-center gap-2 text-xs font-bold text-ocean-950 cursor-pointer">
+          <label id="vf-srs-wrapper" class="flex items-center gap-2 text-xs font-bold text-ocean-950 cursor-pointer">
             <input type="checkbox" id="vf-add-srs" checked class="w-4 h-4 accent-ocean-600" />
             Masukkan langsung ke Spaced Repetition hari ini
           </label>
-          <div class="flex gap-2">
+          <div class="flex gap-2 ml-auto">
             <button type="button" onclick="closeAddVocabModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200">Batal</button>
-            <button type="submit" class="manga-btn bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-extrabold px-5 py-2 rounded-xl">
+            <button type="submit" id="vocab-modal-submit" class="manga-btn bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-extrabold px-5 py-2 rounded-xl">
               Simpan Kosakata
             </button>
           </div>
@@ -834,14 +820,6 @@
   </div>
 
   <script>
-    /**
-     * ============================================================================
-     * MANGA OCEAN – ENGLISH VOCABULARY TRAINER
-     * Database 500 Kosakata Bawaan (100/Level), Kosakata Kustom Tak Terbatas,
-     * 8 Metode Latihan, Spaced Repetition (Hari 1-30), Jurnal & Analitik.
-     * ============================================================================
-     */
-
     const CATEGORIES = [
       "Daily Activities", "Family", "Education", "Work and Profession",
       "Food and Drinks", "Health", "Travel", "Technology",
@@ -857,11 +835,11 @@
       { code: "C1-C2", name: "Advanced (C1–C2)", color: "bg-rose-100 text-rose-900 border-rose-300", badge: "bg-rose-600" }
     ];
 
-    // Interval Spaced Repetition System (dalam hari): Hari 1, 2, 4, 7, 14, 30
     const SRS_INTERVALS = [0, 1, 2, 4, 7, 14, 30];
 
     const STORAGE_KEYS = {
       USER_VOCAB: "manga_ocean_user_vocab_v1",
+      BUILTIN_OVERRIDES: "manga_ocean_builtin_overrides_v1",
       PROGRESS: "manga_ocean_progress_v1",
       JOURNALS: "manga_ocean_journals_v1",
       HISTORY: "manga_ocean_history_v1",
@@ -1040,12 +1018,25 @@
       ]
     };
 
+    const MODE_LABELS = {
+      "flashcard": "Flashcard Training",
+      "en-id": "English → Indonesian",
+      "id-en": "Indonesian → English",
+      "matching": "Word Matching",
+      "fill-blank": "Fill in the Blank",
+      "sentence": "Sentence Making",
+      "speaking": "Speaking Practice",
+      "recall": "Active Recall"
+    };
+
     // State aplikasi
     let userVocab = [];
+    let builtinOverrides = {};
     let progressMap = {};
     let journals = [];
     let historyLog = [];
     let appSettings = { dailyGoal: 15 };
+    let editingWordId = null;
 
     // State UI aktif
     let currentTab = 'dashboard';
@@ -1059,7 +1050,6 @@
 
     let BUILTIN_VOCABULARY = [];
 
-    // Membangun minimal 100 kosakata unik per level (total 500 built-in) tanpa duplikasi per level
     function buildBuiltinVocabulary() {
       const result = [];
       const seenWords = new Set();
@@ -1129,11 +1119,13 @@
       BUILTIN_VOCABULARY = result;
     }
 
-    // Memuat & menyimpan state permanen ke localStorage
     function loadAppState() {
       try {
         const savedUserVocab = localStorage.getItem(STORAGE_KEYS.USER_VOCAB);
         userVocab = savedUserVocab ? JSON.parse(savedUserVocab) : [];
+
+        const savedOverrides = localStorage.getItem(STORAGE_KEYS.BUILTIN_OVERRIDES);
+        builtinOverrides = savedOverrides ? JSON.parse(savedOverrides) : {};
 
         const savedProgress = localStorage.getItem(STORAGE_KEYS.PROGRESS);
         progressMap = savedProgress ? JSON.parse(savedProgress) : {};
@@ -1154,6 +1146,7 @@
     function saveAppState() {
       try {
         localStorage.setItem(STORAGE_KEYS.USER_VOCAB, JSON.stringify(userVocab));
+        localStorage.setItem(STORAGE_KEYS.BUILTIN_OVERRIDES, JSON.stringify(builtinOverrides));
         localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(progressMap));
         localStorage.setItem(STORAGE_KEYS.JOURNALS, JSON.stringify(journals));
         localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyLog));
@@ -1164,7 +1157,12 @@
     }
 
     function getAllVocabulary() {
-      return [...BUILTIN_VOCABULARY, ...userVocab].map((item) => {
+      const mergedBuiltin = BUILTIN_VOCABULARY.map((item) => {
+        const ov = builtinOverrides[item.id];
+        return ov ? { ...item, ...ov, id: item.id, type: "builtin" } : item;
+      });
+
+      return [...mergedBuiltin, ...userVocab].map((item) => {
         const prog = progressMap[item.id] || {
           status: "New Words",
           srsStage: 0,
@@ -1209,7 +1207,6 @@
       updateAllBadgesAndStats();
     }
 
-    // Logika Spaced Repetition System (SRS) individual per kosakata
     function recordWordResult(wordId, isCorrect, options = {}) {
       const { isActiveSkill = false, explicitStatus = null } = options;
       const today = getTodayDateStr();
@@ -1279,7 +1276,6 @@
         .sort((a, b) => (b.wrongCount || 0) - (a.wrongCount || 0));
     }
 
-    // Navigasi antar tab utama
     function switchTab(tabName) {
       currentTab = tabName;
       document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
@@ -1298,7 +1294,11 @@
         isPracticeBoardActive = false;
         updatePracticeBoardVisibility();
       }
-      if (tabName === 'srs') { renderSrsOverview(); renderSrsQueueTable(); }
+      if (tabName === 'srs') {
+        closeSrsPracticePanel();
+        renderSrsOverview();
+        renderSrsQueueTable();
+      }
       if (tabName === 'database') renderDatabaseList();
       if (tabName === 'journal') {
         switchJournalSubView('editor');
@@ -1326,7 +1326,7 @@
       if (currentTab === 'analytics') renderAnalyticsTab();
     }
 
-    // Render Dashboard
+    // ==================== DASHBOARD ====================
     function renderDashboard() {
       const all = getAllVocabulary();
       const total = all.length;
@@ -1480,15 +1480,18 @@
       updatePracticeBoardVisibility();
     }
 
-    function renderBackToMenuBar(modeLabel) {
+    function renderBackToMenuBar(modeLabel, rightMeta = "") {
       return `
-        <div class="max-w-3xl mx-auto mb-5 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <button type="button" onclick="backToPracticeMenu()" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 font-extrabold text-xs px-3.5 py-2 rounded-xl">
-            <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke 8 Metode Latihan
-          </button>
-          <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-ocean-50 text-ocean-800 border border-ocean-200">
-            ${escapeHtml(modeLabel)}
-          </span>
+        <div class="max-w-3xl mx-auto mb-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" onclick="backToPracticeMenu()" title="Kembali ke 8 Metode Latihan" aria-label="Kembali ke 8 Metode Latihan" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-arrow-left text-sm"></i>
+            </button>
+            <h3 class="font-display text-base sm:text-lg font-bold text-ocean-950 truncate">
+              ${escapeHtml(modeLabel)}
+            </h3>
+          </div>
+          ${rightMeta ? `<span class="text-xs font-bold text-slate-500 shrink-0">${escapeHtml(rightMeta)}</span>` : ''}
         </div>
       `;
     }
@@ -1549,43 +1552,38 @@
       else if (currentPracticeMode === 'recall') renderActiveRecallMode(stage, word);
     }
 
-    // Mode A: Flashcard Training (3D Flip + Geser Horizontal Sentuh + Status Hafalan)
     function renderFlashcardMode(stage, word) {
       let touchStartX = 0;
+      const cardMeta = `${(practiceIndex % practicePool.length) + 1} / ${practicePool.length} • ${word.level}`;
       stage.innerHTML = `
-        ${renderBackToMenuBar("Flashcard Training")}
-        <div class="max-w-2xl mx-auto space-y-5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>FLASHCARD TRAINING • Kartu ${(practiceIndex % practicePool.length) + 1} / ${practicePool.length}</span>
-            <span>${word.level} • ${word.category}</span>
-          </div>
-
+        ${renderBackToMenuBar(MODE_LABELS["flashcard"], cardMeta)}
+        <div class="max-w-2xl mx-auto space-y-4">
           <div id="fc-swipe-zone" class="perspective-1000 select-none">
             <div id="fc-inner" onclick="document.getElementById('fc-inner').classList.toggle('is-flipped')" class="flip-card-inner cursor-pointer">
-              <div class="flip-card-front manga-card bg-gradient-to-br from-ocean-50 via-white to-aqua-300/20 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+              <div class="flip-card-front manga-card bg-gradient-to-br from-ocean-50 via-white to-aqua-300/20 rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-center text-center">
                 <span class="text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-ocean-900 text-white mb-3">${escapeHtml(word.pos)} • ${word.type === 'user' ? 'User-added' : 'Built-in'}</span>
-                <h3 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950">${escapeHtml(word.word)}</h3>
-                <p class="text-sm text-ocean-700 font-semibold mt-2">${escapeHtml(word.ipa)}</p>
+                <h3 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950 break-words max-w-full">${escapeHtml(word.word)}</h3>
+                <p class="text-sm text-ocean-700 font-semibold mt-2 break-words max-w-full">${escapeHtml(word.ipa)}</p>
                 <button type="button" onclick="event.stopPropagation(); speakText('${escapeQuotes(word.word)}')" class="mt-4 manga-btn bg-ocean-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
                   <i class="fa-solid fa-volume-high mr-1"></i> Dengarkan Pelafalan
                 </button>
-                <p class="text-[11px] text-slate-400 mt-5">Klik kartu atau geser horizontal untuk melihat arti</p>
+                <p class="text-[11px] text-slate-400 mt-4">Klik kartu atau geser horizontal untuk melihat arti</p>
               </div>
 
-              <div class="flip-card-back manga-card bg-ocean-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between text-xs text-aqua-300 font-bold">
-                    <span>ARTI BAHASA INDONESIA</span>
-                    <span>${escapeHtml(word.word)}</span>
+              <div class="flip-card-back manga-card bg-ocean-950 text-white rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-2 text-xs text-aqua-300 font-bold">
+                    <span class="shrink-0">ARTI BAHASA INDONESIA</span>
+                    <span class="text-right break-words">${escapeHtml(word.word)}</span>
                   </div>
-                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mt-2">${escapeHtml(word.meaning)}</h3>
-                  <div class="mt-4 p-3.5 rounded-2xl bg-white/10 text-left space-y-1">
+                  <h3 class="font-display text-xl sm:text-3xl font-bold text-amber-300 leading-snug break-words">${escapeHtml(word.meaning)}</h3>
+                  <div class="p-3.5 rounded-2xl bg-white/10 text-left space-y-1.5">
                     <div class="text-xs text-aqua-300 font-bold">Contoh Kalimat:</div>
-                    <p class="text-sm italic text-white">"${escapeHtml(word.example)}"</p>
-                    <p class="text-xs text-ocean-200">${escapeHtml(word.translation)}</p>
+                    <p class="text-xs sm:text-sm italic text-white leading-relaxed break-words">"${escapeHtml(word.example)}"</p>
+                    <p class="text-xs text-ocean-200 leading-relaxed break-words">${escapeHtml(word.translation)}</p>
                   </div>
                 </div>
-                <div class="flex flex-wrap gap-2 text-[11px] text-ocean-200 pt-3 border-t border-white/15">
+                <div class="flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-ocean-200 pt-3 border-t border-white/15 break-words">
                   <span><strong>Sinonim:</strong> ${escapeHtml(word.synonym)}</span>
                   <span>•</span>
                   <span><strong>Antonim:</strong> ${escapeHtml(word.antonym)}</span>
@@ -1641,21 +1639,16 @@
       nextPracticeCard();
     }
 
-    // Mode B: English to Indonesian
     function renderEnToIdMode(stage, word) {
       const all = getAllVocabulary().filter(w => w.id !== word.id && w.meaning !== word.meaning);
       const distractors = shuffleArray(all).slice(0, 3);
       const options = shuffleArray([word, ...distractors]);
 
       stage.innerHTML = `
-        ${renderBackToMenuBar("English → Indonesian")}
-        <div class="max-w-2xl mx-auto space-y-5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>ENGLISH → INDONESIAN</span>
-            <span>${word.level} • ${word.pos}</span>
-          </div>
-          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-2">
-            <h3 class="font-display text-3xl font-bold text-ocean-950">${escapeHtml(word.word)}</h3>
+        ${renderBackToMenuBar(MODE_LABELS["en-id"], `${word.level} • ${word.pos}`)}
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-2">
+            <h3 class="font-display text-3xl font-bold text-ocean-950 break-words">${escapeHtml(word.word)}</h3>
             <p class="text-xs text-slate-500">${escapeHtml(word.ipa)}</p>
             <button type="button" onclick="speakText('${escapeQuotes(word.word)}')" class="manga-btn bg-white text-ocean-900 text-xs font-bold px-3 py-1.5 rounded-xl mt-1">
               <i class="fa-solid fa-volume-high mr-1"></i> Audio
@@ -1698,18 +1691,13 @@
       }
     }
 
-    // Mode C: Indonesian to English
     function renderIdToEnMode(stage, word) {
       stage.innerHTML = `
-        ${renderBackToMenuBar("Indonesian → English")}
-        <div class="max-w-xl mx-auto space-y-5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>INDONESIAN → ENGLISH (SPELLING CHECK)</span>
-            <span>${word.level} • ${word.pos}</span>
-          </div>
-          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-1">
+        ${renderBackToMenuBar(MODE_LABELS["id-en"], `${word.level} • ${word.pos}`)}
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-1">
             <div class="text-xs font-bold uppercase text-ocean-700">Terjemahkan ke Bahasa Inggris:</div>
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950">${escapeHtml(word.meaning)}</h3>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950 break-words">${escapeHtml(word.meaning)}</h3>
             <p class="text-xs text-slate-500">Kategori: ${escapeHtml(word.category)}</p>
           </div>
           <form onsubmit="checkIdEnAnswer(event, '${word.id}')" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full">
@@ -1749,7 +1737,7 @@
       }
     }
 
-    // Mode D: Word Matching (dengan timer opsional)
+    // Mode D: Word Matching (dua kolom bersebelahan grid-cols-2)
     function renderWordMatchingMode(stage) {
       const subset = shuffleArray(practicePool).slice(0, 5);
       matchingState = {
@@ -1763,36 +1751,33 @@
       };
 
       stage.innerHTML = `
-        ${renderBackToMenuBar("Word Matching")}
+        ${renderBackToMenuBar(MODE_LABELS["matching"], `${subset.length} Pasang`)}
         <div class="max-w-3xl mx-auto space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-display text-xl font-bold text-ocean-950">Word Matching</h3>
-              <p class="text-xs text-slate-500">Pilih kata bahasa Inggris lalu pasangkan dengan arti bahasa Indonesianya.</p>
-            </div>
+            <p class="text-xs text-slate-500">Pilih kata bahasa Inggris di kiri lalu pasangkan dengan artinya di kanan.</p>
             <div class="flex items-center gap-2">
               <select id="match-timer-select" onchange="setMatchingTimer(this.value)" class="px-3 py-1.5 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50">
-                <option value="0">Tanpa Batas Waktu</option>
-                <option value="30">Timer 30 Detik</option>
-                <option value="60">Timer 60 Detik</option>
+                <option value="0">Tanpa Timer</option>
+                <option value="30">30 Detik</option>
+                <option value="60">60 Detik</option>
               </select>
               <span id="match-timer-display" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-amber-200 text-ocean-950 hidden">30s</span>
-              <button type="button" onclick="renderWordMatchingMode(document.getElementById('practice-stage'))" class="manga-btn bg-ocean-100 text-ocean-950 text-xs font-bold px-3 py-1.5 rounded-xl">Acak Ulang</button>
+              <button type="button" onclick="renderWordMatchingMode(document.getElementById('practice-stage'))" class="manga-btn bg-ocean-100 text-ocean-950 text-xs font-bold px-3 py-1.5 rounded-xl">Acak</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div id="match-en-col" class="space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-4 items-stretch">
+            <div id="match-en-col" class="flex flex-col gap-2.5">
               ${shuffleArray(subset).map(w => `
-                <button type="button" data-match-en="${w.id}" onclick="selectMatchWord('${w.id}')" class="w-full p-3.5 rounded-2xl border-2 border-ocean-950 bg-white hover:bg-ocean-50 font-display font-bold text-lg text-ocean-950 text-left flex items-center justify-between">
-                  <span>${escapeHtml(w.word)}</span>
-                  <span class="text-[11px] font-sans text-slate-400">${w.level}</span>
+                <button type="button" data-match-en="${w.id}" onclick="selectMatchWord('${w.id}')" class="w-full flex-1 p-2.5 sm:p-3.5 rounded-2xl border-2 border-ocean-950 bg-white hover:bg-ocean-50 font-display font-bold text-sm sm:text-lg text-ocean-950 text-left flex items-center justify-between gap-1.5 min-h-[54px] break-words">
+                  <span class="leading-snug break-words">${escapeHtml(w.word)}</span>
+                  <span class="text-[10px] sm:text-[11px] font-sans text-slate-400 shrink-0">${w.level}</span>
                 </button>
               `).join('')}
             </div>
-            <div id="match-id-col" class="space-y-2.5">
+            <div id="match-id-col" class="flex flex-col gap-2.5">
               ${shuffleArray(subset).map(w => `
-                <button type="button" data-match-id="${w.id}" onclick="selectMatchMeaning('${w.id}')" class="w-full p-3.5 rounded-2xl border-2 border-ocean-950 bg-ocean-50/50 hover:bg-aqua-300/30 font-bold text-sm text-ocean-950 text-left min-h-[58px] flex items-center">
+                <button type="button" data-match-id="${w.id}" onclick="selectMatchMeaning('${w.id}')" class="w-full flex-1 p-2.5 sm:p-3.5 rounded-2xl border-2 border-ocean-950 bg-ocean-50/50 hover:bg-aqua-300/30 font-bold text-xs sm:text-sm text-ocean-950 text-left min-h-[54px] flex items-center leading-snug break-words">
                   ${escapeHtml(w.meaning)}
                 </button>
               `).join('')}
@@ -1800,8 +1785,8 @@
           </div>
 
           <div id="match-result-box" class="hidden p-4 rounded-2xl bg-ocean-950 text-white flex items-center justify-between">
-            <div id="match-score-text" class="font-display font-bold text-lg"></div>
-            <button type="button" onclick="renderWordMatchingMode(document.getElementById('practice-stage'))" class="manga-btn bg-aqua-400 text-ocean-950 font-extrabold text-xs px-4 py-2 rounded-xl">Main Lagi</button>
+            <div id="match-score-text" class="font-display font-bold text-sm sm:text-lg"></div>
+            <button type="button" onclick="renderWordMatchingMode(document.getElementById('practice-stage'))" class="manga-btn bg-aqua-400 text-ocean-950 font-extrabold text-xs px-4 py-2 rounded-xl shrink-0">Main Lagi</button>
           </div>
         </div>
       `;
@@ -1840,7 +1825,7 @@
 
     function selectMatchMeaning(meaningWordId) {
       if (!matchingState || !matchingState.selectedWordId) {
-        showToast("Pilih kata bahasa Inggris di sebelah kiri terlebih dahulu.", "info");
+        showToast("Pilih kata bahasa Inggris di kolom kiri terlebih dahulu.", "info");
         return;
       }
       if (matchingState.matchedIds.has(meaningWordId)) return;
@@ -1854,8 +1839,8 @@
         matchingState.matchedIds.add(selectedId);
         matchingState.score += 20;
         recordWordResult(selectedId, true);
-        enBtn.className = "w-full p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-100 text-emerald-950 font-display font-bold text-lg text-left";
-        idBtn.className = "w-full p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-100 text-emerald-950 font-bold text-sm text-left min-h-[58px] flex items-center";
+        enBtn.className = "w-full flex-1 p-2.5 sm:p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-100 text-emerald-950 font-display font-bold text-sm sm:text-lg text-left flex items-center justify-between gap-1.5 min-h-[54px] break-words";
+        idBtn.className = "w-full flex-1 p-2.5 sm:p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-100 text-emerald-950 font-bold text-xs sm:text-sm text-left min-h-[54px] flex items-center leading-snug break-words";
         matchingState.selectedWordId = null;
 
         if (matchingState.matchedIds.size === matchingState.pairs.length) {
@@ -1880,7 +1865,6 @@
       logActivity(`Menyelesaikan Word Matching (Skor ${matchingState.score})`, "Matching");
     }
 
-    // Mode E: Fill in the Blank
     function renderFillBlankMode(stage, word) {
       const escapedWord = word.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(`\\b${escapedWord}\\b`, 'gi');
@@ -1893,20 +1877,16 @@
       const choices = shuffleArray([word, ...distractors]);
 
       stage.innerHTML = `
-        ${renderBackToMenuBar("Fill in the Blank")}
-        <div class="max-w-2xl mx-auto space-y-5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>FILL IN THE BLANK</span>
-            <span>${word.level} • ${word.category}</span>
-          </div>
-          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 space-y-2">
+        ${renderBackToMenuBar(MODE_LABELS["fill-blank"], `${word.level} • ${word.category}`)}
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 space-y-2">
             <div class="text-xs font-bold text-ocean-700 uppercase">Lengkapi kalimat berikut:</div>
-            <p class="font-display text-xl sm:text-2xl text-ocean-950 leading-relaxed">"${escapeHtml(blankedSentence)}"</p>
+            <p class="font-display text-lg sm:text-2xl text-ocean-950 leading-relaxed break-words">"${escapeHtml(blankedSentence)}"</p>
             <p class="text-xs text-slate-500">Petunjuk arti: <strong>${escapeHtml(word.meaning)}</strong> (${escapeHtml(word.pos)})</p>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             ${choices.map(c => `
-              <button type="button" onclick="checkFillBlank('${word.id}', '${escapeQuotes(c.word)}')" class="manga-btn bg-white hover:bg-ocean-50 text-ocean-950 font-extrabold text-sm p-3.5 rounded-2xl">
+              <button type="button" onclick="checkFillBlank('${word.id}', '${escapeQuotes(c.word)}')" class="manga-btn bg-white hover:bg-ocean-50 text-ocean-950 font-extrabold text-sm p-3.5 rounded-2xl break-words">
                 ${escapeHtml(c.word)}
               </button>
             `).join('')}
@@ -1934,15 +1914,10 @@
       `;
     }
 
-    // Mode F: Sentence Making (Evaluasi transparan berbasis aturan & pola, tanpa mengklaim AI)
     function renderSentenceMakingMode(stage, word) {
       stage.innerHTML = `
-        ${renderBackToMenuBar("Sentence Making")}
+        ${renderBackToMenuBar(MODE_LABELS["sentence"], `${word.level} • ${word.pos}`)}
         <div class="max-w-2xl mx-auto space-y-4">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>SENTENCE MAKING (EVALUASI ATURAN & POLA)</span>
-            <span>${word.level} • ${word.pos}</span>
-          </div>
           <div class="p-4 rounded-2xl bg-ocean-50 border-2 border-ocean-950 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="font-display text-2xl font-bold text-ocean-950">${escapeHtml(word.word)}</span>
@@ -2014,7 +1989,7 @@
         ? "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs space-y-1.5"
         : "p-4 rounded-2xl border-2 border-coral-600 bg-rose-50 text-rose-950 text-xs space-y-1.5";
       fb.innerHTML = `
-        <div class="font-extrabold">Evaluasi Berbasis Aturan & Pola (Bukan Penilaian AI): ${passed ? 'Baik!' : 'Perlu Revisi'}</div>
+        <div class="font-extrabold">Evaluasi Berbasis Aturan & Pola: ${passed ? 'Baik!' : 'Perlu Revisi'}</div>
         <ul class="list-disc pl-4 space-y-0.5">${notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
         <div class="pt-1 border-t border-black/10">
           <strong>Contoh kalimat referensi:</strong> <em>"${escapeHtml(target.example)}"</em>
@@ -2022,17 +1997,15 @@
       `;
     }
 
-    // Mode G: Speaking Practice (SpeechSynthesis + SpeechRecognition berbasis pencocokan teks)
     function renderSpeakingMode(stage, word) {
       const hasRecognition = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
       stage.innerHTML = `
-        ${renderBackToMenuBar("Speaking Practice")}
-        <div class="max-w-xl mx-auto space-y-5 text-center">
-          <div class="text-xs font-bold text-slate-500">SPEAKING PRACTICE • ${word.level}</div>
-          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 space-y-2">
-            <h3 class="font-display text-3xl font-bold text-ocean-950">${escapeHtml(word.word)}</h3>
+        ${renderBackToMenuBar(MODE_LABELS["speaking"], word.level)}
+        <div class="max-w-xl mx-auto space-y-4 text-center">
+          <div class="p-5 sm:p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 space-y-2">
+            <h3 class="font-display text-3xl font-bold text-ocean-950 break-words">${escapeHtml(word.word)}</h3>
             <p class="text-sm text-ocean-700 font-semibold">${escapeHtml(word.ipa)}</p>
-            <p class="text-xs italic text-slate-600">"${escapeHtml(word.example)}"</p>
+            <p class="text-xs italic text-slate-600 break-words">"${escapeHtml(word.example)}"</p>
             <div class="flex justify-center gap-2 pt-2">
               <button type="button" onclick="speakText('${escapeQuotes(word.word)}')" class="manga-btn bg-ocean-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
                 <i class="fa-solid fa-volume-high mr-1"></i> Dengar Kata
@@ -2049,7 +2022,7 @@
             </button>
             <p class="text-[11px] text-slate-500">
               ${hasRecognition
-                ? "Browser mendukung Speech Recognition. Umpan balik didasarkan pada pencocokan teks ucapan, bukan penilaian fonetik klinis."
+                ? "Browser mendukung Speech Recognition berbasis pencocokan teks ucapan."
                 : "Browser tidak mendukung Speech Recognition otomatis; gunakan tombol tandai latihan di bawah."}
             </p>
           </div>
@@ -2096,7 +2069,6 @@
         fb.innerHTML = `
           <div class="font-extrabold">${matched ? 'Ucapan terdeteksi cocok dengan teks target!' : 'Hasil pengenalan teks belum cocok dengan kata target.'}</div>
           <div>Teks terbaca: <strong>"${escapeHtml(transcript)}"</strong> • Target: <strong>"${escapeHtml(target.word)}"</strong></div>
-          <div class="text-[11px] opacity-80">Catatan: Evaluasi ini menggunakan pencocokan teks Speech Recognition, bukan analisis fonetik mendalam.</div>
         `;
       };
 
@@ -2116,18 +2088,13 @@
       nextPracticeCard();
     }
 
-    // Mode H: Active Recall
     function renderActiveRecallMode(stage, word) {
       stage.innerHTML = `
-        ${renderBackToMenuBar("Active Recall")}
-        <div class="max-w-xl mx-auto space-y-5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>ACTIVE RECALL (TANPA PETUNJUK KATA)</span>
-            <span>${word.level}</span>
-          </div>
-          <div class="p-6 rounded-2xl bg-ocean-950 text-white text-center space-y-2">
+        ${renderBackToMenuBar(MODE_LABELS["recall"], word.level)}
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-ocean-950 text-white text-center space-y-2">
             <div class="text-xs uppercase tracking-wider text-aqua-300 font-bold">Ingat & Ketik Kata Bahasa Inggrisnya</div>
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-300">${escapeHtml(word.meaning)}</h3>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-300 break-words">${escapeHtml(word.meaning)}</h3>
             <p class="text-xs text-ocean-200">Kelas kata: ${escapeHtml(word.pos)}</p>
           </div>
           <form onsubmit="checkActiveRecall(event, '${word.id}')" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full">
@@ -2169,10 +2136,22 @@
       renderPracticeMode();
     }
 
-    // ==================== SRS & REVIEW MANUAL ====================
+    // ==================== SRS & REVIEW MANUAL (HALAMAN TERPISAH) ====================
     function renderSrsOverview() {
       const due = getDueWords();
       document.getElementById('srs-tab-due-count').textContent = due.length;
+    }
+
+    function openSrsPracticePanel() {
+      document.getElementById('srs-overview-panel').classList.add('hidden');
+      document.getElementById('srs-practice-panel').classList.remove('hidden');
+    }
+
+    function closeSrsPracticePanel() {
+      document.getElementById('srs-practice-panel').classList.add('hidden');
+      document.getElementById('srs-overview-panel').classList.remove('hidden');
+      renderSrsOverview();
+      renderSrsQueueTable();
     }
 
     function startSrsSession(mode) {
@@ -2191,6 +2170,7 @@
       }
 
       srsIndex = 0;
+      openSrsPracticePanel();
       renderSrsCard();
     }
 
@@ -2200,6 +2180,7 @@
       switchTab('srs');
       srsQueue = [word];
       srsIndex = 0;
+      openSrsPracticePanel();
       renderSrsCard();
     }
 
@@ -2224,40 +2205,58 @@
     }
 
     function renderSrsCard() {
-      const stage = document.getElementById('srs-stage');
+      const stage = document.getElementById('srs-practice-panel');
       if (!srsQueue.length || srsIndex >= srsQueue.length) {
         stage.innerHTML = `
-          <div class="text-center py-8 space-y-3">
-            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl border-2 border-ocean-950">
-              <i class="fa-solid fa-trophy"></i>
+          <div class="max-w-xl mx-auto">
+            <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="closeSrsPracticePanel()" title="Kembali ke Daftar Review" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <h3 class="font-display text-base sm:text-lg font-bold text-ocean-950">Spaced Repetition Review</h3>
+              </div>
             </div>
-            <h3 class="font-display text-2xl font-bold text-ocean-950">Sesi SRS Selesai!</h3>
-            <p class="text-sm text-slate-600">Jadwal review berikutnya telah diperbarui otomatis sesuai tingkat penguasaan.</p>
-            <button type="button" onclick="startSrsSession('due')" class="manga-btn bg-ocean-600 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">Cek Ulang Antrean Hari Ini</button>
+            <div class="text-center py-8 space-y-3">
+              <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl border-2 border-ocean-950">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-ocean-950">Sesi SRS Selesai!</h3>
+              <p class="text-sm text-slate-600">Jadwal review berikutnya telah diperbarui otomatis sesuai tingkat penguasaan.</p>
+              <div class="flex flex-wrap justify-center gap-2 pt-2">
+                <button type="button" onclick="closeSrsPracticePanel()" class="manga-btn bg-white text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">Kembali ke Daftar Review</button>
+                <button type="button" onclick="startSrsSession('due')" class="manga-btn bg-ocean-600 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">Cek Ulang Antrean Hari Ini</button>
+              </div>
+            </div>
           </div>
         `;
-        renderSrsQueueTable();
         return;
       }
 
       const w = srsQueue[srsIndex];
       stage.innerHTML = `
-        <div class="max-w-xl mx-auto space-y-5">
-          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-            <span>SRS REVIEW ${srsIndex + 1} / ${srsQueue.length}</span>
-            <span>Stage ${w.srsStage || 0} • Salah: ${w.wrongCount || 0}x</span>
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" onclick="closeSrsPracticePanel()" title="Kembali ke Daftar Review" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+              </button>
+              <h3 class="font-display text-base sm:text-lg font-bold text-ocean-950 truncate">Spaced Review</h3>
+            </div>
+            <span class="text-xs font-bold text-slate-500 shrink-0">${srsIndex + 1} / ${srsQueue.length} • Stage ${w.srsStage || 0}</span>
           </div>
-          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-2">
-            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-ocean-900 text-white">${w.level} • ${w.pos}</span>
-            <h3 class="font-display text-3xl font-bold text-ocean-950 mt-2">${escapeHtml(w.word)}</h3>
+
+          <div class="p-5 sm:p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-2">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-ocean-900 text-white">${w.level} • ${w.pos} • Salah: ${w.wrongCount || 0}x</span>
+            <h3 class="font-display text-3xl font-bold text-ocean-950 mt-2 break-words">${escapeHtml(w.word)}</h3>
             <p class="text-xs text-slate-500">${escapeHtml(w.ipa)}</p>
             <button type="button" onclick="speakText('${escapeQuotes(w.word)}')" class="manga-btn bg-white text-ocean-950 text-xs font-bold px-3 py-1.5 rounded-xl mt-1">
               <i class="fa-solid fa-volume-high mr-1"></i> Dengar
             </button>
-            <div id="srs-reveal-box" class="hidden pt-4 mt-4 border-t border-ocean-950/15 text-left space-y-1">
-              <div class="text-base font-extrabold text-ocean-950">Arti: ${escapeHtml(w.meaning)}</div>
-              <p class="text-xs italic text-slate-700">"${escapeHtml(w.example)}"</p>
-              <p class="text-xs text-slate-500">${escapeHtml(w.translation)}</p>
+            <div id="srs-reveal-box" class="hidden pt-4 mt-4 border-t border-ocean-950/15 text-left space-y-1.5">
+              <div class="text-base font-extrabold text-ocean-950 break-words">Arti: ${escapeHtml(w.meaning)}</div>
+              <p class="text-xs italic text-slate-700 break-words">"${escapeHtml(w.example)}"</p>
+              <p class="text-xs text-slate-500 break-words">${escapeHtml(w.translation)}</p>
             </div>
           </div>
 
@@ -2269,7 +2268,7 @@
 
           <div class="grid grid-cols-2 gap-3">
             <button type="button" onclick="answerSrsCard('${w.id}', false)" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-sm py-3 rounded-xl">
-              <i class="fa-solid fa-xmark mr-1"></i> Salah / Lupa (Ulangi)
+              <i class="fa-solid fa-xmark mr-1"></i> Salah / Lupa
             </button>
             <button type="button" onclick="answerSrsCard('${w.id}', true)" class="manga-btn bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm py-3 rounded-xl">
               <i class="fa-solid fa-check mr-1"></i> Benar / Ingat
@@ -2317,7 +2316,7 @@
       `).join('');
     }
 
-    // ==================== DATABASE & UNLIMITED USER VOCABULARY ====================
+    // ==================== DATABASE & EDIT / TAMBAH KOSAKATA ====================
     function renderDatabaseList() {
       const search = (document.getElementById('db-search')?.value || "").trim().toLowerCase();
       const lvl = document.getElementById('db-filter-level')?.value || "ALL";
@@ -2348,6 +2347,8 @@
           "Mastered": "bg-emerald-100 text-emerald-800"
         }[w.status] || "bg-slate-100 text-slate-700";
 
+        const isEditedBuiltin = w.type === 'builtin' && Boolean(builtinOverrides[w.id]);
+
         return `
           <div class="manga-card manga-card-hover bg-white rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
@@ -2355,7 +2356,7 @@
                 <div class="flex items-center gap-1.5">
                   <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-ocean-900 text-white">${w.level}</span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${w.type === 'user' ? 'bg-amber-200 text-ocean-950' : 'bg-ocean-100 text-ocean-800'}">
-                    ${w.type === 'user' ? 'User-added' : 'Built-in'}
+                    ${w.type === 'user' ? 'User-added' : (isEditedBuiltin ? 'Built-in (Diedit)' : 'Built-in')}
                   </span>
                 </div>
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${statusColor}">${w.status}</span>
@@ -2374,7 +2375,10 @@
 
             <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-[10px] font-bold text-slate-500 truncate">${escapeHtml(w.category)}</span>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openEditVocabModal('${w.id}')" title="Edit Kosakata" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-[11px] font-bold">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
                 <button type="button" onclick="addToReviewQueueManually('${w.id}')" title="Masukkan ke Review Hari Ini" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold">
                   <i class="fa-solid fa-rotate"></i> Review
                 </button>
@@ -2391,6 +2395,7 @@
     function openWordDetailModal(wordId) {
       const w = getAllVocabulary().find(item => item.id === wordId);
       if (!w) return;
+      const isEditedBuiltin = w.type === 'builtin' && Boolean(builtinOverrides[w.id]);
       const box = document.getElementById('detail-modal-content');
       box.innerHTML = `
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
@@ -2398,7 +2403,7 @@
             <div class="flex items-center gap-2">
               <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-ocean-900 text-white">${w.level}</span>
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-ocean-100 text-ocean-800">${escapeHtml(w.category)}</span>
-              <span class="text-xs font-bold text-slate-400">${w.type === 'user' ? 'User-added' : 'Built-in'}</span>
+              <span class="text-xs font-bold text-slate-400">${w.type === 'user' ? 'User-added' : (isEditedBuiltin ? 'Built-in (Diedit)' : 'Built-in')}</span>
             </div>
             <h3 class="font-display text-3xl font-bold text-ocean-950 mt-2">${escapeHtml(w.word)}</h3>
             <p class="text-sm text-ocean-700 font-semibold">${escapeHtml(w.ipa)} • <em>${escapeHtml(w.pos)}</em></p>
@@ -2435,7 +2440,8 @@
           <button type="button" onclick="speakText('${escapeQuotes(w.word)}')" class="manga-btn bg-ocean-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
             <i class="fa-solid fa-volume-high mr-1"></i> Dengarkan
           </button>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="closeWordDetailModal(); openEditVocabModal('${w.id}');" class="manga-btn bg-sky-100 text-sky-900 text-xs font-bold px-3 py-2 rounded-xl"><i class="fa-solid fa-pen-to-square mr-1"></i> Edit</button>
             ${w.type === 'user' ? `<button type="button" onclick="deleteUserVocabulary('${w.id}')" class="manga-btn bg-rose-100 text-rose-800 text-xs font-bold px-3 py-2 rounded-xl"><i class="fa-solid fa-trash mr-1"></i> Hapus</button>` : ''}
             <button type="button" onclick="practiceSingleWordManual('${w.id}'); closeWordDetailModal();" class="manga-btn bg-amber-300 text-ocean-950 text-xs font-extrabold px-4 py-2 rounded-xl">Latih Sekarang</button>
           </div>
@@ -2473,13 +2479,72 @@
     }
 
     function openAddVocabModal() {
+      editingWordId = null;
       document.getElementById('vocab-form').reset();
       populateCategoryDropdowns();
       handleCategorySelectChange('');
+
+      document.getElementById('vocab-modal-badge').textContent = "Unlimited Personal Vocabulary";
+      document.getElementById('vocab-modal-badge').className = "text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-300 text-ocean-950";
+      document.getElementById('vocab-modal-title').textContent = "Tambah Kosakata Sendiri";
+      document.getElementById('vocab-modal-submit').textContent = "Simpan Kosakata";
+      document.getElementById('vf-srs-wrapper').classList.remove('hidden');
+
+      document.getElementById('vocab-modal').classList.remove('hidden');
+    }
+
+    function openEditVocabModal(wordId) {
+      const target = getAllVocabulary().find(item => item.id === wordId);
+      if (!target) return;
+
+      editingWordId = wordId;
+      document.getElementById('vocab-form').reset();
+      populateCategoryDropdowns();
+
+      document.getElementById('vocab-modal-badge').textContent = target.type === 'builtin' ? "Edit Kosakata Bawaan" : "Edit Kosakata Pribadi";
+      document.getElementById('vocab-modal-badge').className = "text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-200 text-ocean-950";
+      document.getElementById('vocab-modal-title').textContent = `Edit Kosakata: ${target.word}`;
+      document.getElementById('vocab-modal-submit').textContent = "Simpan Perubahan";
+      document.getElementById('vf-srs-wrapper').classList.add('hidden');
+
+      document.getElementById('vf-word').value = target.word || "";
+      document.getElementById('vf-meaning').value = target.meaning || "";
+
+      const posSel = document.getElementById('vf-pos');
+      if (![...posSel.options].some(o => o.value === target.pos)) {
+        const extraOpt = document.createElement('option');
+        extraOpt.value = target.pos;
+        extraOpt.textContent = target.pos;
+        posSel.appendChild(extraOpt);
+      }
+      posSel.value = target.pos || "noun";
+
+      document.getElementById('vf-level').value = target.level || "B1";
+
+      const catSel = document.getElementById('vf-category');
+      if ([...catSel.options].some(o => o.value === target.category)) {
+        catSel.value = target.category;
+        handleCategorySelectChange(target.category);
+      } else {
+        catSel.value = '__CUSTOM__';
+        handleCategorySelectChange('__CUSTOM__');
+        document.getElementById('vf-custom-category').value = target.category || "";
+      }
+
+      document.getElementById('vf-ipa').value = target.ipa || "";
+      document.getElementById('vf-source').value = target.source || "";
+      document.getElementById('vf-example').value = target.example || "";
+      document.getElementById('vf-translation').value = target.translation || "";
+      document.getElementById('vf-synonym').value = target.synonym === "-" ? "" : (target.synonym || "");
+      document.getElementById('vf-antonym').value = target.antonym === "-" ? "" : (target.antonym || "");
+      document.getElementById('vf-family').value = target.family === "-" ? "" : (target.family || "");
+      document.getElementById('vf-collocations').value = target.collocations === "-" ? "" : (target.collocations || "");
+
       document.getElementById('vocab-modal').classList.remove('hidden');
     }
 
     function closeAddVocabModal() {
+      editingWordId = null;
       document.getElementById('vocab-modal').classList.add('hidden');
     }
 
@@ -2506,6 +2571,43 @@
       if (!category) {
         showToast("Silakan ketik nama kategori baru terlebih dahulu.", "warning");
         document.getElementById('vf-custom-category').focus();
+        return;
+      }
+
+      if (editingWordId) {
+        const updatedFields = {
+          word,
+          meaning,
+          pos,
+          level,
+          category,
+          ipa,
+          example,
+          translation,
+          synonym,
+          antonym,
+          family,
+          collocations,
+          source
+        };
+
+        if (editingWordId.startsWith('builtin_')) {
+          builtinOverrides[editingWordId] = updatedFields;
+        } else {
+          const idx = userVocab.findIndex(w => w.id === editingWordId);
+          if (idx !== -1) {
+            userVocab[idx] = { ...userVocab[idx], ...updatedFields };
+          }
+        }
+
+        saveAppState();
+        populateCategoryDropdowns();
+        logActivity(`Mengedit vocabulary: "${word}" (${level})`, "Edit Word");
+        closeAddVocabModal();
+        updateAllBadgesAndStats();
+        if (currentTab === 'database') renderDatabaseList();
+        if (currentTab === 'srs') renderSrsQueueTable();
+        showToast(`Perubahan pada "${word}" berhasil disimpan!`, "success");
         return;
       }
 
@@ -2559,6 +2661,7 @@
         app: "MANGA OCEAN - English Vocabulary Trainer",
         exportedAt: new Date().toISOString(),
         userVocabulary: userVocab,
+        builtinOverrides: builtinOverrides,
         progress: progressMap,
         journals: journals
       };
@@ -2589,6 +2692,9 @@
               }
             });
           }
+          if (data.builtinOverrides && typeof data.builtinOverrides === 'object') {
+            builtinOverrides = { ...builtinOverrides, ...data.builtinOverrides };
+          }
           if (data.progress && typeof data.progress === 'object') {
             progressMap = { ...data.progress, ...progressMap };
           }
@@ -2596,7 +2702,7 @@
           populateCategoryDropdowns();
           updateAllBadgesAndStats();
           renderDatabaseList();
-          showToast(`Import selesai! ${addedCount} kosakata baru ditambahkan tanpa menimpa data lama.`, "success");
+          showToast(`Import selesai! ${addedCount} kosakata baru ditambahkan.`, "success");
         } catch (err) {
           showToast("Format file JSON tidak valid.", "error");
         }
@@ -2605,7 +2711,7 @@
       event.target.value = "";
     }
 
-    // ==================== DAILY JOURNAL & DETEKSI ACTIVE VOCABULARY ====================
+    // ==================== DAILY JOURNAL ====================
     function detectVocabInText(text) {
       const clean = (text || "").toLowerCase();
       if (!clean.trim()) return [];
@@ -2870,6 +2976,13 @@
           list.push(c);
         }
       });
+      Object.values(builtinOverrides).forEach(item => {
+        const c = (item?.category || "").trim();
+        if (c && !seen.has(c)) {
+          seen.add(c);
+          list.push(c);
+        }
+      });
       return list;
     }
 
@@ -2909,7 +3022,6 @@
       }
     }
 
-    // Inisialisasi aplikasi saat halaman siap
     window.addEventListener('DOMContentLoaded', () => {
       buildBuiltinVocabulary();
       loadAppState();

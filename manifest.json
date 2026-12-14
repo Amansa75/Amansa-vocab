@@ -1,12 +1,13 @@
 {
-  "name": "MANGA OCEAN - English Vocabulary Trainer",
+  "name": "MANGA OCEAN – English Vocabulary Trainer",
   "short_name": "Manga Ocean",
-  "description": "English Vocabulary Trainer dengan 8 mode latihan, Spaced Repetition, Daily Journal, dan analitik kosakata.",
-  "start_url": "./",
+  "description": "English Vocabulary Trainer dengan database 500+ kosakata CEFR, 8 metode latihan, SRS, dan Daily Journal.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#082f49",
+  "background_color": "#f0f9ff",
   "theme_color": "#0284c7",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "./icon-192.png",
