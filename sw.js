@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manga-ocean-vocab-v1';
+const CACHE_NAME = 'manga-ocean-trainer-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -29,18 +29,39 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        const networkUpdate = fetch(event.request)
+          .then((res) => {
+            if (res && res.status === 200) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || networkUpdate;
+      })
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for external fonts/icons/Tailwind CDN
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const networkFetch = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+    caches.match(event.request).then((cached) => {
+      const fetchPromise = fetch(event.request)
+        .then((res) => {
+          if (res && (res.status === 200 || res.type === 'opaque')) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
-          return networkResponse;
+          return res;
         })
-        .catch(() => cachedResponse);
-      return cachedResponse || networkFetch;
+        .catch(() => cached);
+      return cached || fetchPromise;
     })
   );
 });
